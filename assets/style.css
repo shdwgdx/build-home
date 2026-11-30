@@ -355,28 +355,27 @@ body {
 .work-map__back[hidden] { display:none; }
 .work-map__hint { margin:0; padding:12px 16px; font-size:12px; font-weight:700; color:#4b544c; background:#f7f3ec; border-top:1px solid #ded5c7; }
 
-.map-city { cursor:pointer; transition:transform .2s ease, opacity .3s ease; }
-.map-city:hover { transform:scale(1.03); }
-.map-city path { fill:rgba(247,243,236,.06); stroke:rgba(255,255,255,.45); stroke-width:2; transition:fill .2s ease, stroke .2s ease; }
+.map-city { cursor:pointer; transition:opacity .3s ease; }
+.map-city path { fill:rgba(247,243,236,.05); stroke:rgba(255,255,255,.72); stroke-width:1.8; stroke-linejoin:round; transition:fill .2s ease, stroke .2s ease; }
 .map-city text { fill:#fff; font-size:22px; font-family:"Manrope",sans-serif; font-weight:800; paint-order:stroke; stroke:rgba(32,39,34,.45); stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
-.map-city.is-active path { fill:rgba(184,115,79,.12); stroke:#c48a5e; stroke-width:2.5; filter:drop-shadow(0 0 10px rgba(184,115,79,.35)); }
-.map-city.is-active { filter:drop-shadow(0 0 14px rgba(184,115,79,.35)); }
+.map-city.is-active path { fill:rgba(184,115,79,.14); stroke:#e8b892; stroke-width:2.4; filter:drop-shadow(0 0 8px rgba(184,115,79,.35)); }
+.map-city.is-active { filter:drop-shadow(0 0 12px rgba(184,115,79,.35)); }
 
-.work-map.is-zoomed .map-city:not(.is-active) { opacity:.14; filter:grayscale(.6); transform:scale(.96); }
-.work-map.is-zoomed .map-city.is-active { transform:scale(1.05); filter:drop-shadow(0 0 20px rgba(184,115,79,.45)); }
-.work-map.is-zoomed .map-city.is-active path { fill:rgba(184,115,79,.14); stroke:#c48a5e; stroke-width:2.5; }
+.work-map.is-zoomed .map-city:not(.is-active) { opacity:.14; filter:grayscale(.6); }
+.work-map.is-zoomed .map-city.is-active { filter:drop-shadow(0 0 18px rgba(184,115,79,.45)); }
+.work-map.is-zoomed .map-city.is-active path { fill:rgba(184,115,79,.16); stroke:#f0c9b0; stroke-width:2.4; }
 .work-map.is-zoomed .map-city text { opacity:0; }
+.map-pins { pointer-events: none; }
 .work-map.is-zoomed .map-pins { opacity:0; }
 
 .map-districts { opacity:0; pointer-events:none; transition:opacity .35s ease .2s; display:block; }
 .map-districts.is-visible { opacity:1; pointer-events:auto; }
 
-.map-district { cursor:pointer; transition:transform .2s ease, filter .25s ease; }
-.map-district:hover { transform:scale(1.03); }
-.map-district path { fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.5); stroke-width:1.5; stroke-dasharray:5 4; transition:all .25s ease; }
+.map-district { cursor:pointer; transition:filter .25s ease; }
+.map-district path { fill:rgba(255,255,255,.05); stroke:rgba(255,255,255,.62); stroke-width:1.2; stroke-dasharray:4 4; stroke-linejoin:round; transition:all .25s ease; }
 .map-district text { fill:#fff; font-size:13px; font-family:"Manrope",sans-serif; font-weight:700; paint-order:stroke; stroke:rgba(32,39,34,.5); stroke-width:2.5px; stroke-linejoin:round; pointer-events:none; }
-.map-district.is-active path { fill:rgba(184,115,79,.35); stroke:#e8c3a8; stroke-width:2; stroke-dasharray:none; filter:drop-shadow(0 0 8px rgba(184,115,79,.35)); }
-.map-district.is-active { transform:scale(1.05); filter:drop-shadow(0 0 14px rgba(184,115,79,.45)); animation: districtPulse 2.5s ease-in-out infinite; }
+.map-district.is-active path { fill:rgba(184,115,79,.34); stroke:#f0c9b0; stroke-width:1.8; stroke-dasharray:none; filter:drop-shadow(0 0 8px rgba(184,115,79,.35)); }
+.map-district.is-active { filter:drop-shadow(0 0 14px rgba(184,115,79,.45)); animation: districtPulse 2.5s ease-in-out infinite; }
 @keyframes districtPulse {
   0%,100% { filter:drop-shadow(0 0 10px rgba(184,115,79,.35)); }
   50% { filter:drop-shadow(0 0 22px rgba(184,115,79,.6)); }

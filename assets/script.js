@@ -320,20 +320,17 @@
   /* ─── Интерактивная карта зон работ (спутник + SVG районы) ─── */
   const DISTRICTS = {
     rostov: [
+      { id: 'sovetsky', name: 'Советский', desc: 'Северный район с просторными участками и удобным выездом из города.', caseId: 'rostov', works: ['Фундамент УШП', 'Каркас и кровля', 'Терраса и благоустройство'] },
       { id: 'voroshilovsky', name: 'Ворошиловский', desc: 'Центральный район: точечная застройка, реконструкции и коттеджи в тихих кварталах.', caseId: 'rostov', works: ['Реконструкция коттеджа', 'Кровля и фасад', 'Инженерные сети'] },
-      { id: 'zapadny', name: 'Западный', desc: 'Новые жилые кварталы и частный сектор — популярная зона для домов под ключ.', caseId: 'rostov', works: ['Фундамент и коробка', 'Панорамное остекление', 'Чистовая отделка'] },
-      { id: 'severny', name: 'Северный', desc: 'Просторные участки и удобный выезд; строим семейные дома и таунхаусы.', caseId: 'rostov', works: ['Фундамент УШП', 'Каркас и кровля', 'Терраса и благоустройство'] },
-      { id: 'kirovsky', name: 'Кировский', desc: 'Устоявшаяся застройка и удобная логистика — дома под ключ и пристройки.', caseId: 'rostov', works: ['Пристройка к дому', 'Фасад и утепление', 'Отделка под ключ'] },
-      { id: 'oktyabrsky', name: 'Октябрьский', desc: 'Спокойный сектор с крупными участками: семейные коттеджи и таунхаусы.', caseId: 'rostov', works: ['Проект и смета', 'Коробка дома', 'Инженерия и отделка'] },
+      { id: 'zheleznodorozhny', name: 'Железнодорожный', desc: 'Восточное направление: удобная логистика и частный сектор под застройку.', caseId: 'rostov', works: ['Проект и смета', 'Коробка дома', 'Отделка под ключ'] },
+      { id: 'oktyabrsky', name: 'Октябрьский', desc: 'Развитый сектор с смешанной застройкой — дома и пристройки под ключ.', caseId: 'rostov', works: ['Пристройка к дому', 'Фасад и утепление', 'Инженерия'] },
+      { id: 'pervomaysky', name: 'Первомайский', desc: 'Южное направление: семейные коттеджи и таунхаусы на крупных участках.', caseId: 'rostov', works: ['Фундамент и коробка', 'Панорамное остекление', 'Чистовая отделка'] },
+      { id: 'leninsky', name: 'Ленинский', desc: 'Юго-западный сектор с устоявшейся застройкой и спокойными улицами.', caseId: 'rostov', works: ['Реконструкция дома', 'Кровля и фасад', 'Благоустройство двора'] },
+      { id: 'proletarsky', name: 'Пролетарский', desc: 'Западный сектор: точечная застройка и реконструкция частных домов.', caseId: 'rostov', works: ['Усиление фундамента', 'Каркас и кровля', 'Отделка'] },
+      { id: 'kirovsky', name: 'Кировский', desc: 'Северо-западное направление — компактные дома и таунхаусы в тихих кварталах.', caseId: 'rostov', works: ['Планировка дома', 'Коробка и кровля', 'Инженерные сети'] },
     ],
-    aksay: [
-      { id: 'aksay-center', name: 'Центр Аксая', desc: 'Компактная застройка и быстрый доступ к Ростову — оптимально для таунхаусов.', caseId: 'aksay', works: ['Планировка таунхауса', 'Коробка и кровля', 'Чистовая отделка'] },
-      { id: 'aksay-bereg', name: 'Прибрежный', desc: 'Участки у воды и зелёные зоны — дома с террасами и панорамными окнами.', caseId: 'aksay', works: ['Фундамент и терраса', 'Панорамные окна', 'Благоустройство двора'] },
-    ],
-    taganrog: [
-      { id: 'taganrog-center', name: 'Центр Таганрога', desc: 'Городская застройка, реконструкция и современные дома в исторической среде.', caseId: 'taganrog', works: ['Реконструкция дома', 'Каркас и кровля', 'Инженерия и отделка'] },
-      { id: 'taganrog-sea', name: 'Приморский', desc: 'Проекты с учётом ветра и вида на море — энергоэффективные контуры и террасы.', caseId: 'taganrog', works: ['Энергоэффективный контур', 'Остекление и вентиляция', 'Терраса с видом на море'] },
-    ],
+    aksay: [],
+    taganrog: [],
   };
 
   const workMapEl = $('#work-map');
@@ -359,6 +356,12 @@
     const worksWrap = $('#map-case-works');
     const SVG_W = 1400;
     const SVG_H = 700;
+    // Снимок продолжен зеркальными краями: контуры городов можно центрировать,
+    // даже если они находятся у границы исходного кадра.
+    const EXT_LEFT = -700;
+    const EXT_TOP = -200;
+    const EXT_RIGHT = 2100;
+    const EXT_BOTTOM = 900;
     const DEFAULT_VIEWBOX = [0, 0, SVG_W, SVG_H];
     let viewBox = [...DEFAULT_VIEWBOX];
     let viewBoxFrame = 0;
@@ -443,17 +446,28 @@
       let height = box.height + pad * 2;
       if (width / height > ratio) height = width / ratio;
       else width = height * ratio;
+      // Приближаем город сильнее при выборе.
+      const minFraction = 1 / 1.7;
+      const fraction = Math.max(width / SVG_W, height / SVG_H);
+      if (fraction < minFraction) {
+        const factor = minFraction / fraction;
+        width *= factor;
+        height *= factor;
+      }
       width = clamp(width, 0, SVG_W);
       height = clamp(height, 0, SVG_H);
       const cx = box.x + box.width / 2;
       const cy = box.y + box.height / 2;
-      const x = clamp(cx - width / 2, 0, SVG_W - width);
-      const y = clamp(cy - height / 2, 0, SVG_H - height);
+      const x = clamp(cx - width / 2, EXT_LEFT, EXT_RIGHT - width);
+      const y = clamp(cy - height / 2, EXT_TOP, EXT_BOTTOM - height);
       animateViewBox([x, y, width, height].map((n) => Math.round(n * 100) / 100));
       workMapEl.classList.add('is-zoomed');
       if (backBtn) backBtn.hidden = false;
-      if (modeBadge) modeBadge.textContent = 'Выберите район';
-      if (hint) hint.textContent = 'Карта приближена: кликните на район, чтобы увидеть работы из портфолио';
+      const hasDistricts = (DISTRICTS[cityId] || []).length > 0;
+      if (modeBadge) modeBadge.textContent = hasDistricts ? 'Выберите район' : 'Зона работ';
+      if (hint) hint.textContent = hasDistricts
+        ? 'Карта приближена: кликните на район, чтобы увидеть работы из портфолио'
+        : 'Показаны работы в выбранной зоне';
     }
 
     function resetZoom() {
@@ -490,6 +504,7 @@
       if (!CASES[cityId]) return;
       activeCity = cityId;
       activeDistrict = null;
+      const districts = DISTRICTS[cityId] || [];
       areaChips.forEach((b) => {
         const active = b.dataset.area === cityId;
         b.classList.toggle('is-active', active);
@@ -497,15 +512,16 @@
       });
       cities.forEach((c) => c.classList.toggle('is-active', c.dataset.area === cityId));
       districtGroups.forEach((g) => {
-        const on = g.dataset.city === cityId;
+        const on = g.dataset.city === cityId && districts.length > 0;
         g.classList.toggle('is-visible', on);
         g.style.display = on ? '' : 'none';
       });
       allDistricts.forEach((d) => d.classList.remove('is-active'));
-      if (districtContainer) districtContainer.hidden = false;
+      if (districtContainer) districtContainer.hidden = districts.length === 0;
       renderDistrictChips(cityId);
       zoomToCity(cityId);
-      showPlaceholder(cityId);
+      if (districts.length === 0) applyCase(cityId, null);
+      else showPlaceholder(cityId);
     }
 
     function selectDistrict(cityId, districtId) {
