@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f3ec;
+  --color-sand: #ebe1d2;
+  --color-clay: #b8734f;
+  --color-clay-dark: #92593c;
+  --color-ink: #202722;
+  --color-ink-soft: #4b544c;
+  --color-sage: #7d9280;
+  --color-line: #ded5c7;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Prata", Georgia, serif;
+}
