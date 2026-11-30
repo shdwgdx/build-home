@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/tailwind.css?v=5">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/tailwind.css?v=9">
+  <link rel="stylesheet" href="assets/style.css?v=9">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/script.js?v=5" defer></script>
+  <script src="assets/script.js?v=9" defer></script>
 </head>
 <body class="bg-cream text-ink font-sans antialiased">
   <a href="#main" class="skip-link">Перейти к содержимому</a>
@@ -37,12 +37,13 @@
         </span>
       </a>
 
-      <nav class="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
-        <a href="#story" class="nav-link">Этапы стройки</a>
-        <a href="#projects" class="nav-link">Наши работы</a>
-        <a href="#approach" class="nav-link">Подход</a>
-        <a href="#reviews" class="nav-link">Отзывы</a>
-        <a href="#calculator" class="nav-link">Калькулятор</a>
+      <nav class="hidden items-center gap-7 xl:gap-8 lg:flex" aria-label="Основная навигация">
+        <a href="#story" class="nav-link">Этапы</a>
+        <a href="#projects" class="nav-link">Кейсы</a>
+        <a href="#team" class="nav-link">Команда</a>
+        <a href="#map" class="nav-link">Зоны работ</a>
+        <a href="#quiz" class="nav-link">Квиз</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="#contact" class="nav-link">Контакты</a>
       </nav>
 
@@ -58,10 +59,13 @@
     <div id="mobile-menu" class="mobile-menu lg:hidden" hidden>
       <nav class="mx-5 mt-2 rounded-2xl border border-line bg-white p-3 shadow-2xl" aria-label="Мобильная навигация">
         <a href="#story" class="mobile-link">Этапы стройки</a>
-        <a href="#projects" class="mobile-link">Наши работы</a>
-        <a href="#approach" class="mobile-link">Подход</a>
-        <a href="#reviews" class="mobile-link">Отзывы</a>
-        <a href="#calculator" class="mobile-link">Калькулятор</a>
+        <a href="#projects" class="mobile-link">Кейсы</a>
+        <a href="#team" class="mobile-link">Команда</a>
+        <a href="#map" class="mobile-link">Зоны работ</a>
+        <a href="#quiz" class="mobile-link">Квиз</a>
+        <a href="#before-after" class="mobile-link">До / после</a>
+        <a href="#proof" class="mobile-link">Соцдоказательство</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
         <a href="#contact" class="mobile-link">Контакты</a>
         <a href="tel:+74951234567" class="mobile-link font-bold">+7 (495) 123-45-67</a>
       </nav>
@@ -215,11 +219,11 @@
       <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Построенные дома</p>
+            <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Подробные кейсы</p>
             <h2 class="section-title">Работы, которыми<br>мы гордимся</h2>
           </div>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Фильтр проектов">
-            <button class="filter-chip is-active" type="button" data-filter="all">Все проекты</button>
+            <button class="filter-chip is-active" type="button" data-filter="all">Все кейсы</button>
             <button class="filter-chip" type="button" data-filter="house">Дома</button>
             <button class="filter-chip" type="button" data-filter="cottage">Коттеджи</button>
             <button class="filter-chip" type="button" data-filter="townhouse">Таунхаусы</button>
@@ -227,12 +231,12 @@
         </div>
 
         <div id="project-grid" class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          <!-- Проект 1 -->
-          <article class="project-card reveal" data-category="cottage">
+          <!-- Кейс 1 -->
+          <article class="project-card reveal" data-category="cottage" data-case="rostov">
             <div class="gallery group relative aspect-[4/3] overflow-hidden rounded-[20px] bg-sand" data-gallery>
-              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/projects/p1-1.jpg" alt="Коттедж с вальмовой крышей и деревянным фасадом" loading="lazy">
+              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/cases/case-rostov-1.jpg" alt="Современный коттедж в Ростове-на-Дону" loading="lazy">
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
-              <span class="gallery__badge absolute left-4 top-4">Коттедж</span>
+              <span class="gallery__badge absolute left-4 top-4">Ростов-на-Дону</span>
               <span class="gallery__count absolute right-4 top-4">01 / 03</span>
               <button class="gallery__nav gallery__prev absolute left-3 top-1/2 -translate-y-1/2" type="button" aria-label="Предыдущее фото">‹</button>
               <button class="gallery__nav gallery__next absolute right-3 top-1/2 -translate-y-1/2" type="button" aria-label="Следующее фото">›</button>
@@ -240,27 +244,35 @@
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <div class="gallery__thumbs absolute bottom-3 left-3 flex gap-2">
-                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/projects/p1-1.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 2"><img src="assets/projects/p1-2.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 3"><img src="assets/projects/p1-3.jpg" alt="" loading="lazy"></button>
+                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/cases/case-rostov-1.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 2"><img src="assets/cases/case-rostov-2.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 3"><img src="assets/cases/case-rostov-plan.jpg" alt="" loading="lazy"></button>
               </div>
             </div>
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-display text-[24px] leading-tight">Коттедж «Берёзовый»</h3>
-                <p class="mt-2 text-[13px] text-ink-soft">Подмосковье · 2024 · 186 м²</p>
+                <h3 class="font-display text-[24px] leading-tight">Коттедж «Южный»</h3>
+                <p class="mt-2 text-[13px] text-ink-soft">Ростов-на-Дону · 2025 · 164 м²</p>
               </div>
-              <a href="#contact" class="project-arrow" aria-label="Обсудить похожий проект">↗</a>
+              <button type="button" class="project-arrow case-open" data-case="rostov" aria-label="Открыть подробный кейс">↗</button>
             </div>
-            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Двухэтажный дом с панорамным остеклением и САША ХОУМсой под открытым небом.</p>
+            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Семейный дом с террасой, светлой гостиной и продуманной планировкой под узкий участок.</p>
+            <div class="case-meta mt-4 grid grid-cols-3 gap-2">
+              <div class="case-meta__item"><small>Срок</small><strong>4 мес.</strong></div>
+              <div class="case-meta__item"><small>Бюджет</small><strong>от 8,2 млн ₽</strong></div>
+              <div class="case-meta__item"><small>Формат</small><strong>Под ключ</strong></div>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <button type="button" class="link-arrow text-sm case-open" data-case="rostov">Подробный кейс <span aria-hidden="true">→</span></button>
+            </div>
           </article>
 
-          <!-- Проект 2 -->
-          <article class="project-card reveal" data-category="house">
+          <!-- Кейс 2 -->
+          <article class="project-card reveal" data-category="house" data-case="taganrog">
             <div class="gallery group relative aspect-[4/3] overflow-hidden rounded-[20px] bg-sand" data-gallery>
-              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/projects/p2-1.jpg" alt="Современный дом у воды с панорамными окнами" loading="lazy">
+              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/cases/case-taganrog-1.jpg" alt="Дом с панорамными окнами в Таганроге" loading="lazy">
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
-              <span class="gallery__badge absolute left-4 top-4">Дом у воды</span>
+              <span class="gallery__badge absolute left-4 top-4">Таганрог</span>
               <span class="gallery__count absolute right-4 top-4">01 / 03</span>
               <button class="gallery__nav gallery__prev absolute left-3 top-1/2 -translate-y-1/2" type="button" aria-label="Предыдущее фото">‹</button>
               <button class="gallery__nav gallery__next absolute right-3 top-1/2 -translate-y-1/2" type="button" aria-label="Следующее фото">›</button>
@@ -268,27 +280,35 @@
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <div class="gallery__thumbs absolute bottom-3 left-3 flex gap-2">
-                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/projects/p2-1.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 2"><img src="assets/projects/p2-2.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 3"><img src="assets/projects/p2-3.jpg" alt="" loading="lazy"></button>
+                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/cases/case-taganrog-1.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 2"><img src="assets/cases/case-taganrog-2.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 3"><img src="assets/cases/case-taganrog-plan.jpg" alt="" loading="lazy"></button>
               </div>
             </div>
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-display text-[24px] leading-tight">Дом у озера</h3>
-                <p class="mt-2 text-[13px] text-ink-soft">Тверская область · 2025 · 224 м²</p>
+                <h3 class="font-display text-[24px] leading-tight">Дом «Морской»</h3>
+                <p class="mt-2 text-[13px] text-ink-soft">Таганрог · 2024 · 210 м²</p>
               </div>
-              <a href="#contact" class="project-arrow" aria-label="Обсудить похожий проект">↗</a>
+              <button type="button" class="project-arrow case-open" data-case="taganrog" aria-label="Открыть подробный кейс">↗</button>
             </div>
-            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Одноэтажный дом с плоской кровлей, стеклянной стеной и видом на воду.</p>
+            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Современный дом с панорамой, приточной вентиляцией и энергоэффективным контуром.</p>
+            <div class="case-meta mt-4 grid grid-cols-3 gap-2">
+              <div class="case-meta__item"><small>Срок</small><strong>5 мес.</strong></div>
+              <div class="case-meta__item"><small>Бюджет</small><strong>от 11,4 млн ₽</strong></div>
+              <div class="case-meta__item"><small>Формат</small><strong>Под ключ</strong></div>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <button type="button" class="link-arrow text-sm case-open" data-case="taganrog">Подробный кейс <span aria-hidden="true">→</span></button>
+            </div>
           </article>
 
-          <!-- Проект 3 -->
-          <article class="project-card reveal" data-category="townhouse">
+          <!-- Кейс 3 -->
+          <article class="project-card reveal" data-category="townhouse" data-case="aksay">
             <div class="gallery group relative aspect-[4/3] overflow-hidden rounded-[20px] bg-sand" data-gallery>
-              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/projects/p3-1.jpg" alt="Ряд современных таунхаусов с деревянными акцентами" loading="lazy">
+              <img class="gallery__img absolute inset-0 h-full w-full object-cover" src="assets/cases/case-aksay-1.jpg" alt="Таунхаус в Аксае" loading="lazy">
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"></div>
-              <span class="gallery__badge absolute left-4 top-4">Таунхаус</span>
+              <span class="gallery__badge absolute left-4 top-4">Аксай</span>
               <span class="gallery__count absolute right-4 top-4">01 / 03</span>
               <button class="gallery__nav gallery__prev absolute left-3 top-1/2 -translate-y-1/2" type="button" aria-label="Предыдущее фото">‹</button>
               <button class="gallery__nav gallery__next absolute right-3 top-1/2 -translate-y-1/2" type="button" aria-label="Следующее фото">›</button>
@@ -296,22 +316,289 @@
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <div class="gallery__thumbs absolute bottom-3 left-3 flex gap-2">
-                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/projects/p3-1.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 2"><img src="assets/projects/p3-2.jpg" alt="" loading="lazy"></button>
-                <button type="button" aria-label="Фото 3"><img src="assets/projects/p3-3.jpg" alt="" loading="lazy"></button>
+                <button class="is-active" type="button" aria-label="Фото 1"><img src="assets/cases/case-aksay-1.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 2"><img src="assets/cases/case-aksay-2.jpg" alt="" loading="lazy"></button>
+                <button type="button" aria-label="Фото 3"><img src="assets/cases/case-aksay-plan.jpg" alt="" loading="lazy"></button>
               </div>
             </div>
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-display text-[24px] leading-tight">Квартал «Ряд»</h3>
-                <p class="mt-2 text-[13px] text-ink-soft">Московская область · 2023 · 6 × 142 м²</p>
+                <h3 class="font-display text-[24px] leading-tight">Таунхаус «Садовый»</h3>
+                <p class="mt-2 text-[13px] text-ink-soft">Аксай · 2025 · 148 м²</p>
               </div>
-              <a href="#contact" class="project-arrow" aria-label="Обсудить похожий проект">↗</a>
+              <button type="button" class="project-arrow case-open" data-case="aksay" aria-label="Открыть подробный кейс">↗</button>
             </div>
-            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Компактные таунхаусы с приватными дворами и общей концепцией озеленения.</p>
+            <p class="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">Компактный таунхаус для молодой семьи: приватный двор, отдельная кухня и кабинет.</p>
+            <div class="case-meta mt-4 grid grid-cols-3 gap-2">
+              <div class="case-meta__item"><small>Срок</small><strong>3,5 мес.</strong></div>
+              <div class="case-meta__item"><small>Бюджет</small><strong>от 6,9 млн ₽</strong></div>
+              <div class="case-meta__item"><small>Формат</small><strong>Под ключ</strong></div>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <button type="button" class="link-arrow text-sm case-open" data-case="aksay">Подробный кейс <span aria-hidden="true">→</span></button>
+            </div>
           </article>
         </div>
         <p id="empty-state" class="mt-10 hidden text-center text-ink-soft" role="status">В этой категории пока нет проектов.</p>
+      </div>
+    </section>
+
+    <!-- ─── Команда ─── -->
+    <section id="team" class="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
+      <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Команда на объекте</p>
+          <h2 class="section-title">Люди, которые<br>строят ваш дом</h2>
+        </div>
+        <p class="max-w-sm text-[15px] leading-relaxed text-ink-soft">Фото-заглушки: замените на снимки своей команды. На фото — рабочая атрибутика: каски, жилеты, планы и инструмент.</p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
+        <article class="team-card reveal">
+          <img src="assets/team/team-1.jpg" alt="Прораб Маркус Джонсон с планом объекта в каске и жилете" loading="lazy">
+          <div class="p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-clay">Прораб</p>
+            <h3 class="mt-2 font-display text-2xl">Маркус Джонсон</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">12 лет опыта. На объекте с чертежами, контролирует этапы и качество.</p>
+          </div>
+        </article>
+        <article class="team-card reveal">
+          <img src="assets/team/team-2.jpg" alt="Инженер Дариус Кинг в строительной каске и жилете" loading="lazy">
+          <div class="p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-clay">Инженер</p>
+            <h3 class="mt-2 font-display text-2xl">Дариус Кинг</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">Инженерные сети, вентиляция, электрика и проверка расчётов.</p>
+          </div>
+        </article>
+        <article class="team-card reveal">
+          <img src="assets/team/team-3.jpg" alt="Архитектор Айзея Брукс на стройплощадке в каске" loading="lazy">
+          <div class="p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-clay">Архитектор</p>
+            <h3 class="mt-2 font-display text-2xl">Айзея Брукс</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">Планировки, фасады, адаптация проекта под участок и бюджет.</p>
+          </div>
+        </article>
+        <article class="team-card reveal">
+          <img src="assets/team/team-4.jpg" alt="Каменщик Сэмюэль Адейеми с мастерком на объекте" loading="lazy">
+          <div class="p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-clay">Мастер-каменщик</p>
+            <h3 class="mt-2 font-display text-2xl">Сэмюэль Адейеми</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">Кладка, отделка и работа с мастерком. Аккуратность в каждом узле.</p>
+          </div>
+        </article>
+        <article class="team-card reveal">
+          <img src="assets/team/team-5.jpg" alt="Руководитель проектов Андре Уильямс в защитной экипировке" loading="lazy">
+          <div class="p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-clay">Руководитель проектов</p>
+            <h3 class="mt-2 font-display text-2xl">Андре Уильямс</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">Смета, сроки, коммуникация с заказчиком и финальная сдача.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── Карта зон работ ─── -->
+    <section id="map" class="border-y border-line bg-white/60 py-24 lg:py-32">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Зоны работ</p>
+            <h2 class="section-title">Строим в Ростове<br>и рядом</h2>
+          </div>
+          <p class="max-w-sm text-[15px] leading-relaxed text-ink-soft">Нажмите на район на карте или выберите его в списке — откроется связанный кейс портфолио. Районы и кейсы легко заменить на свои.</p>
+        </div>
+        <div class="mt-12 grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
+          <div class="reveal rounded-[24px] border border-line bg-white p-3 shadow-[0_30px_80px_-60px_rgba(32,39,34,.4)]">
+            <div id="work-map" class="work-map" aria-label="Интерактивная карта зон работ">
+              <div class="work-map__viewport">
+                <div class="work-map__canvas" id="map-canvas">
+                  <img src="assets/map/map-wide.jpg" alt="Спутниковая карта Ростовской области" class="work-map__base" loading="lazy">
+                  <svg class="work-map__svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Карта с городами и районами">
+                  <defs>
+                    <filter id="glow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#b8734f" flood-opacity=".35"/></filter>
+                    <linearGradient id="cityGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,.14)"/><stop offset="100%" stop-color="rgba(184,115,79,.08)"/></linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="1400" height="700" fill="rgba(24,30,25,.06)"/>
+                  <g class="map-cities">
+                    <g class="map-city is-active" data-area="rostov" role="button" tabindex="0" aria-label="Ростов-на-Дону">
+                      <path d="M968 210 L1132 140 L1272 245 L1295 420 L1225 595 L1062 630 L957 490 L933 350Z" />
+                      <text x="1114" y="385">Ростов-на-Дону</text>
+                    </g>
+                    <g class="map-city" data-area="aksay" role="button" tabindex="0" aria-label="Аксай">
+                      <path d="M1260 210 L1342 175 L1388 280 L1365 420 L1295 420 L1272 315Z" />
+                      <text x="1324" y="297">Аксай</text>
+                    </g>
+                    <g class="map-city" data-area="taganrog" role="button" tabindex="0" aria-label="Таганрог">
+                      <path d="M93 280 L233 245 L292 385 L268 560 L175 630 L82 525 L58 385Z" />
+                      <text x="175" y="420">Таганрог</text>
+                    </g>
+                  </g>
+                  <g class="map-districts" data-city="rostov">
+                    <g class="map-district" data-district="voroshilovsky" role="button" tabindex="0" aria-label="Ворошиловский район">
+                      <path d="M1085 280 L1178 245 L1225 350 L1202 455 L1132 490 L1073 420Z" />
+                      <text x="1149" y="368">Ворошиловский</text>
+                    </g>
+                    <g class="map-district" data-district="zapadny" role="button" tabindex="0" aria-label="Западный район">
+                      <path d="M968 350 L1073 420 L1132 490 L1108 595 L1015 595 L957 490Z" />
+                      <text x="1032" y="472">Западный</text>
+                    </g>
+                    <g class="map-district" data-district="severny" role="button" tabindex="0" aria-label="Северный район">
+                      <path d="M1015 210 L1132 140 L1178 245 L1085 280 L1015 315Z" />
+                      <text x="1097" y="228">Северный</text>
+                    </g>
+                  </g>
+                  <g class="map-districts" data-city="aksay" hidden>
+                    <g class="map-district" data-district="aksay-center" role="button" tabindex="0" aria-label="Центральный район Аксая">
+                      <path d="M1283 245 L1342 210 L1353 315 L1307 350Z" />
+                      <text x="1321" y="280">Центр</text>
+                    </g>
+                    <g class="map-district" data-district="aksay-bereg" role="button" tabindex="0" aria-label="Прибрежный район Аксая">
+                      <path d="M1307 350 L1353 315 L1377 385 L1330 420Z" />
+                      <text x="1342" y="368">Берег</text>
+                    </g>
+                  </g>
+                  <g class="map-districts" data-city="taganrog" hidden>
+                    <g class="map-district" data-district="taganrog-center" role="button" tabindex="0" aria-label="Центральный район Таганрога">
+                      <path d="M128 350 L210 315 L245 420 L210 490 L140 490Z" />
+                      <text x="187" y="403">Центр</text>
+                    </g>
+                    <g class="map-district" data-district="taganrog-sea" role="button" tabindex="0" aria-label="Приморский район Таганрога">
+                      <path d="M140 490 L210 490 L245 420 L233 560 L152 595Z" />
+                      <text x="192" y="508">Приморский</text>
+                    </g>
+                  </g>
+                  <g class="map-pins" fill="#b8734f" stroke="#fff" stroke-width="4">
+                    <circle cx="1110" cy="400" r="8" data-pin="rostov"></circle>
+                    <circle cx="1303" cy="321" r="7" data-pin="aksay"></circle>
+                    <circle cx="171" cy="398" r="8" data-pin="taganrog"></circle>
+                  </g>
+                </svg>
+                </div>
+                <div class="work-map__hud">
+                  <span class="work-map__badge">Спутниковая карта</span>
+                  <span class="work-map__badge work-map__badge--soft" id="map-mode-badge">Клик по городу</span>
+                </div>
+                <button type="button" class="work-map__back" id="map-back" hidden>← Все города</button>
+              </div>
+              <p class="work-map__hint" id="map-hint">Выберите город, чтобы приблизить карту и увидеть районы</p>
+            </div>
+          </div>
+          <aside class="reveal rounded-[24px] border border-line bg-cream p-6 sm:p-8">
+            <p class="text-[10px] font-bold uppercase tracking-[.24em] text-clay">Выбранный район</p>
+            <h3 id="map-area-title" class="mt-3 font-display text-3xl">Ростов-на-Дону</h3>
+            <p id="map-area-desc" class="mt-3 text-[14px] leading-relaxed text-ink-soft">Основная зона работ: частные дома, коттеджи и пристройки. Нажмите на район, чтобы увидеть связанный кейс.</p>
+            <div class="mt-5 flex flex-wrap gap-2" id="map-area-chips">
+              <button type="button" class="filter-chip is-active" data-area="rostov">Ростов-на-Дону</button>
+              <button type="button" class="filter-chip" data-area="taganrog">Таганрог</button>
+              <button type="button" class="filter-chip" data-area="aksay">Аксай</button>
+            </div>
+            <div class="mt-4" id="map-district-wrap">
+              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-ink-soft/80 mb-2">Районы</p>
+              <div class="flex flex-wrap gap-2" id="map-district-chips"></div>
+            </div>
+            <div class="case-spotlight mt-6 rounded-[20px] border border-line bg-white overflow-hidden">
+              <img id="map-case-img" src="assets/cases/case-rostov-1.jpg" alt="Кейс в Ростове-на-Дону" class="h-52 w-full object-cover" loading="lazy">
+              <div class="p-5">
+                <p id="map-case-meta" class="text-[11px] font-bold uppercase tracking-[.18em] text-clay">Ростов-на-Дону · 164 м² · 4 мес.</p>
+                <h4 id="map-case-title" class="mt-2 font-display text-2xl">Коттедж «Южный»</h4>
+                <p id="map-case-text" class="mt-2 text-[13px] leading-relaxed text-ink-soft">Семейный дом с террасой и светлой гостиной. Заглушка — замените на свой кейс.</p>
+                <button type="button" class="link-arrow mt-4 text-sm case-open" data-case="rostov" id="map-case-btn">Открыть кейс <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Квиз ─── -->
+    <section id="quiz" class="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Квиз «Подобрать дом»</p>
+        <h2 class="section-title">Ответьте на 4 вопроса —<br>подберём формат</h2>
+        <p class="mt-5 text-[15px] leading-[1.8] text-ink-soft">Это заглушка-квиз: он собирает предпочтения и переносит их в заявку. Логику и варианты можно легко поменять.</p>
+      </div>
+      <div class="reveal mt-12 grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+        <div class="rounded-[24px] border border-line bg-white p-6 sm:p-8 shadow-[0_30px_80px_-60px_rgba(32,39,34,.4)]">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-[11px] font-bold uppercase tracking-[.2em] text-ink-soft" id="quiz-step-label">Шаг 1 из 4</p>
+            <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
+          </div>
+          <h3 id="quiz-question" class="mt-6 font-display text-3xl">Какой дом вам нужен?</h3>
+          <div id="quiz-options" class="mt-6 grid gap-3 sm:grid-cols-2"></div>
+          <div class="mt-8 flex items-center justify-between gap-3">
+            <button type="button" class="btn btn-outline" id="quiz-back" disabled>Назад</button>
+            <button type="button" class="btn btn-dark" id="quiz-next">Далее</button>
+          </div>
+        </div>
+        <aside class="rounded-[24px] border border-line bg-cream p-6 sm:p-8">
+          <p class="text-[10px] font-bold uppercase tracking-[.24em] text-clay">Результат</p>
+          <h3 id="quiz-result-title" class="mt-3 font-display text-3xl">Пока собираем ответы</h3>
+          <p id="quiz-result-text" class="mt-3 text-[14px] leading-relaxed text-ink-soft">Выберите варианты, и здесь появится предварительная рекомендация по типу дома и комплектации.</p>
+          <div id="quiz-summary" class="mt-6 space-y-2 text-[13px]"></div>
+          <a href="#contact" id="quiz-to-form" class="btn btn-dark mt-8 w-full justify-center">Передать в заявку</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ─── До / После ─── -->
+    <section id="before-after" class="border-y border-line bg-white/60 py-24 lg:py-32">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div class="reveal grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
+          <div>
+            <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>До / После</p>
+            <h2 class="section-title">Как участок превращается<br>в готовый дом</h2>
+            <p class="mt-5 text-[15px] leading-[1.8] text-ink-soft">Заглушка: сейчас это демонстрационный слайдер сравнения. Замените изображения на фото вашего объекта «до» и «после».</p>
+          </div>
+          <div class="ba reveal" id="before-after-slider">
+            <img src="assets/proof/after.jpg" alt="Дом после строительства" class="ba__img" loading="lazy">
+            <div class="ba__before" id="ba-before">
+              <img src="assets/proof/before.jpg" alt="Участок до строительства" class="ba__img" loading="lazy">
+            </div>
+            <div class="ba__line" id="ba-line" aria-hidden="true"><span></span></div>
+            <input type="range" min="0" max="100" value="50" class="ba__range" id="ba-range" aria-label="Сравнение до и после">
+            <span class="ba__label ba__label--before">До</span>
+            <span class="ba__label ba__label--after">После</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Соцдоказательство ─── -->
+    <section id="proof" class="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
+      <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Соцдоказательство</p>
+          <h2 class="section-title">Нам доверяют<br>по делу</h2>
+        </div>
+        <p class="max-w-sm text-[15px] leading-relaxed text-ink-soft">Заглушки под реальные цифры, рейтинги и площадки. Замените на свои данные, ссылки и скриншоты отзывов.</p>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="proof-card reveal"><strong>4.9/5</strong><span>Рейтинг на площадках</span><small>Яндекс Карты · 2ГИС · Google</small></div>
+        <div class="proof-card reveal"><strong>120+</strong><span>Отзывов клиентов</span><small>Заглушка, замените на реальное число</small></div>
+        <div class="proof-card reveal"><strong>18</strong><span>Объектов в работе</span><small>По Ростовской области</small></div>
+        <div class="proof-card reveal"><strong>82%</strong><span>Клиентов по рекомендации</span><small>Лучший показатель доверия</small></div>
+      </div>
+      <div class="mt-6 grid gap-6 lg:grid-cols-3">
+        <div class="proof-quote reveal"><p>«Показали объект на этапе черновой отделки, всё совпало со сметой».</p><span>Отзыв-заглушка · Яндекс Карты</span></div>
+        <div class="proof-quote reveal"><p>«Прораб был на связи каждый день, фотоотчёты приходили вовремя».</p><span>Отзыв-заглушка · 2ГИС</span></div>
+        <div class="proof-quote reveal"><p>«Сдали дом на неделю раньше срока, претензий по качеству нет».</p><span>Отзыв-заглушка · Google</span></div>
+      </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section id="faq" class="border-t border-line bg-white/60 py-24 lg:py-32">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>FAQ</p>
+          <h2 class="section-title">Вопросы, которые<br>задают до старта</h2>
+        </div>
+        <div class="mt-12 grid gap-4 lg:grid-cols-2 lg:items-start">
+          <details class="faq-item reveal"><summary>Сколько длится строительство дома?</summary><p>Типовой дом 120–180 м² строим 4–6 месяцев в зависимости от материала, сезона и комплектации. Точные сроки фиксируем в договоре.</p></details>
+          <details class="faq-item reveal"><summary>Можно ли изменить планировку?</summary><p>Да. До старта работ адаптируем планировку под участок, бюджет и ваш быт. После утверждения изменений фиксируем их в смете.</p></details>
+          <details class="faq-item reveal"><summary>Что входит в смету «под ключ»?</summary><p>Конструктив, кровля, окна, инженерия, черновая/чистовая отделка по выбранному пакету. Отдельно прописываем благоустройство и мебель, если нужно.</p></details>
+          <details class="faq-item reveal"><summary>Как проходит оплата?</summary><p>Поэтапно: после закрытия каждого этапа. Никаких авансов «за всё сразу» — вы платите за фактически выполненный объём.</p></details>
+          <details class="faq-item reveal"><summary>Даете ли гарантию?</summary><p>Да, гарантия 3 года на конструктив и выполненные работы. Условия и ответственность прописаны в договоре.</p></details>
+          <details class="faq-item reveal"><summary>Работаете ли вы в моём районе?</summary><p>Основные зоны: Ростов-на-Дону, Таганрог, Аксай. Другие районы Ростовской области обсуждаем индивидуально — отметьте это в заявке.</p></details>
+        </div>
       </div>
     </section>
 
@@ -531,11 +818,11 @@
         <div>
           <h3 class="footer-title">Навигация</h3>
           <div class="mt-4 grid gap-2.5 text-[13px]">
-            <a href="#story" class="footer-link">Этапы стройки</a>
-            <a href="#projects" class="footer-link">Наши работы</a>
-            <a href="#approach" class="footer-link">Наш подход</a>
-            <a href="#reviews" class="footer-link">Отзывы</a>
-            <a href="#calculator" class="footer-link">Калькулятор</a>
+            <a href="#projects" class="footer-link">Кейсы</a>
+            <a href="#team" class="footer-link">Команда</a>
+            <a href="#map" class="footer-link">Зоны работ</a>
+            <a href="#quiz" class="footer-link">Квиз</a>
+            <a href="#faq" class="footer-link">FAQ</a>
           </div>
         </div>
         <div>
@@ -571,6 +858,38 @@
     </div>
   </div>
 
+  <!-- ─── Модалка кейса ─── -->
+  <div id="case-modal" class="case-modal" role="dialog" aria-modal="true" aria-label="Подробный кейс" hidden>
+    <div class="lightbox__backdrop" data-case-close></div>
+    <div class="case-modal__inner">
+      <div class="flex items-start justify-between gap-4 px-5 py-5 sm:px-8 border-b border-line/60">
+        <div>
+          <p id="case-modal-area" class="text-[10px] font-bold uppercase tracking-[.24em] text-clay">Кейс</p>
+          <h3 id="case-modal-title" class="mt-1 font-display text-2xl sm:text-3xl">Кейс проекта</h3>
+          <p id="case-modal-sub" class="mt-2 text-sm text-ink-soft"></p>
+        </div>
+        <button class="lightbox__close text-ink border-line" type="button" data-case-close aria-label="Закрыть кейс">✕</button>
+      </div>
+      <div class="grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
+        <div class="p-5 sm:p-8">
+          <img id="case-modal-img" src="" alt="" class="w-full rounded-[18px] object-cover aspect-[4/3] bg-sand">
+          <div id="case-modal-thumbs" class="mt-4 grid grid-cols-3 gap-3"></div>
+        </div>
+        <div class="p-5 sm:p-8 lg:border-l border-line/60">
+          <div class="grid grid-cols-2 gap-3" id="case-modal-stats"></div>
+          <div class="mt-6 space-y-5 text-[14px] leading-relaxed text-ink-soft">
+            <div><p class="case-label">Задача клиента</p><p id="case-modal-task"></p></div>
+            <div><p class="case-label">Решение и материалы</p><p id="case-modal-solution"></p></div>
+            <div><p class="case-label">Состав работ</p><ul id="case-modal-scope" class="case-scope"></ul></div>
+          </div>
+          <a href="#contact" class="btn btn-dark mt-8 w-full justify-center case-modal-cta" data-case-close>Обсудить похожий проект</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <button id="to-top" class="to-top" type="button" aria-label="Вернуться наверх" hidden>↑</button>
 </body>
 </html>
+
+

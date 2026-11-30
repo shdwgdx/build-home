@@ -34,7 +34,7 @@
         navLinks.forEach((link) => link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`));
       });
     }, { rootMargin: '-25% 0px -65% 0px' });
-    ['#story', '#approach', '#projects', '#reviews', '#calculator', '#contact'].forEach((id) => {
+    ['#story', '#approach', '#projects', '#team', '#map', '#quiz', '#before-after', '#proof', '#faq', '#calculator', '#contact'].forEach((id) => {
       const section = $(id);
       if (section) navObserver.observe(section);
     });
@@ -148,6 +148,40 @@
     });
   });
 
+  /* ─── Данные кейсов / зон ─── */
+  const CASES = {
+    rostov: {
+      id: 'rostov', area: 'Ростов-на-Дону', title: 'Коттедж «Южный»', meta: 'Ростов-на-Дону · 2025 · 164 м²',
+      budget: 'от 8,2 млн ₽', term: '4 мес.', format: 'Под ключ', areaSize: '164 м²',
+      img: 'assets/cases/case-rostov-1.jpg',
+      images: ['assets/cases/case-rostov-1.jpg','assets/cases/case-rostov-2.jpg','assets/cases/case-rostov-plan.jpg'],
+      task: 'Семье нужен был светлый дом с террасой и отдельным кабинетом, который впишется в узкий участок и бюджет без скрытых доплат.',
+      solution: 'Газобетонный контур, тёплая вальмовая кровля, панорамные окна в гостиной, влагостойкая отделка террасы. Материалы и узлы согласовали до старта.',
+      scope: ['Фундамент и коробка', 'Кровля и фасад', 'Инженерные сети', 'Чистовая отделка', 'Терраса и благоустройство'],
+      mapDesc: 'Основная зона работ: частные дома, коттеджи и пристройки. Нажмите на район, чтобы увидеть связанный кейс.'
+    },
+    taganrog: {
+      id: 'taganrog', area: 'Таганрог', title: 'Дом «Морской»', meta: 'Таганрог · 2024 · 210 м²',
+      budget: 'от 11,4 млн ₽', term: '5 мес.', format: 'Под ключ', areaSize: '210 м²',
+      img: 'assets/cases/case-taganrog-1.jpg',
+      images: ['assets/cases/case-taganrog-1.jpg','assets/cases/case-taganrog-2.jpg','assets/cases/case-taganrog-plan.jpg'],
+      task: 'Заказчик хотел современный дом с панорамой, энергоэффективным контуром и готовой отделкой к въезду.',
+      solution: 'Каркас + энергоэффективное остекление, плоская кровля, приточная вентиляция, тёплые полы на первом этаже. Планировка адаптирована под видовой участок.',
+      scope: ['Проектирование и смета', 'Фундамент УШП', 'Каркас и кровля', 'Инженерия и вентиляция', 'Отделка под ключ'],
+      mapDesc: 'Строим дома у моря и в черте города: учитываем ветер, грунт и требования по энергоэффективности.'
+    },
+    aksay: {
+      id: 'aksay', area: 'Аксай', title: 'Таунхаус «Садовый»', meta: 'Аксай · 2025 · 148 м²',
+      budget: 'от 6,9 млн ₽', term: '3,5 мес.', format: 'Под ключ', areaSize: '148 м²',
+      img: 'assets/cases/case-aksay-1.jpg',
+      images: ['assets/cases/case-aksay-1.jpg','assets/cases/case-aksay-2.jpg','assets/cases/case-aksay-plan.jpg'],
+      task: 'Молодой семье нужен был компактный, но функциональный таунхаус с приватным двором и кабинетом для работы из дома.',
+      solution: 'Оптимизировали планировку без потери полезной площади: отдельная кухня, кабинет, хозяйственная зона и приватный двор. Отделка — нейтральная под мебель заказчика.',
+      scope: ['Планировка и узлы', 'Коробка и кровля', 'Окна и фасад', 'Инженерия', 'Чистовая отделка и двор'],
+      mapDesc: 'Аксай — быстрая логистика и удобные участки под таунхаусы и компактные семейные дома.'
+    }
+  };
+
   /* ─── Галереи в карточках ─── */
   const lightbox = $('#lightbox');
   const lightboxImg = $('#lightbox-img');
@@ -202,7 +236,7 @@
     const sources = thumbs.map((button) => $('img', button).getAttribute('src'));
     const baseAlt = image.getAttribute('alt') || 'Проект дома';
     const alts = sources.map((_, i) => `${baseAlt} — вид ${i + 1} из ${sources.length}`);
-    const title = $('.project-card h3', gallery.closest('.project-card'))?.textContent.trim() || 'Наш проект';
+    const title = $('h3', gallery.closest('.project-card'))?.textContent.trim() || 'Наш проект';
     let index = 0;
 
     function show(next, animate = true) {
@@ -229,6 +263,280 @@
     $('.gallery__open', gallery).addEventListener('click', open);
     image.addEventListener('click', open);
   });
+
+  /* ─── Модалка кейса ─── */
+  const caseModal = $('#case-modal');
+  const caseTitle = $('#case-modal-title');
+  const caseArea = $('#case-modal-area');
+  const caseSub = $('#case-modal-sub');
+  const caseImg = $('#case-modal-img');
+  const caseThumbs = $('#case-modal-thumbs');
+  const caseStats = $('#case-modal-stats');
+  const caseTask = $('#case-modal-task');
+  const caseSolution = $('#case-modal-solution');
+  const caseScope = $('#case-modal-scope');
+  let lastCaseFocus = null;
+
+  function openCase(id) {
+    const c = CASES[id];
+    if (!c || !caseModal) return;
+    lastCaseFocus = document.activeElement;
+    caseArea.textContent = c.area;
+    caseTitle.textContent = c.title;
+    caseSub.textContent = c.meta;
+    caseTask.textContent = c.task;
+    caseSolution.textContent = c.solution;
+    caseImg.src = c.images[0];
+    caseImg.alt = c.title;
+    caseStats.innerHTML = [['Площадь', c.areaSize], ['Срок', c.term], ['Бюджет', c.budget], ['Формат', c.format]]
+      .map(([k,v]) => `<div class="case-stat"><small>${k}</small><strong>${v}</strong></div>`).join('');
+    caseScope.innerHTML = c.scope.map((s) => `<li>${s}</li>`).join('');
+    caseThumbs.innerHTML = c.images.map((src, i) => `<button type="button" class="case-thumb${i===0?' is-active':''}" data-src="${src}"><img src="${src}" alt="${c.title} — фото ${i+1}" loading="lazy"></button>`).join('');
+    $$('.case-thumb', caseThumbs).forEach((btn) => btn.addEventListener('click', () => {
+      $$('.case-thumb', caseThumbs).forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      caseImg.src = btn.dataset.src;
+    }));
+    caseModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = $('button[data-case-close]', caseModal);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCase() {
+    if (!caseModal || caseModal.hidden) return;
+    caseModal.hidden = true;
+    if (lightbox.hidden) document.body.style.overflow = '';
+    if (lastCaseFocus) lastCaseFocus.focus();
+  }
+
+  $$('[data-case-close]', caseModal || document).forEach((el) => el.addEventListener('click', closeCase));
+  $$('.case-open').forEach((btn) => btn.addEventListener('click', () => openCase(btn.dataset.case)));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && caseModal && !caseModal.hidden) closeCase();
+  }, { capture: true });
+
+  /* ─── Интерактивная карта зон работ (спутник + SVG районы) ─── */
+  const DISTRICTS = {
+    rostov: [
+      { id: 'voroshilovsky', name: 'Ворошиловский', desc: 'Центральный район: точечная застройка, реконструкции и коттеджи в тихих кварталах.', caseId: 'rostov' },
+      { id: 'zapadny', name: 'Западный', desc: 'Новые жилые кварталы и частный сектор — популярная зона для домов под ключ.', caseId: 'rostov' },
+      { id: 'severny', name: 'Северный', desc: 'Просторные участки и удобный выезд; строим семейные дома и таунхаусы.', caseId: 'rostov' },
+    ],
+    aksay: [
+      { id: 'aksay-center', name: 'Центр Аксая', desc: 'Компактная застройка и быстрый доступ к Ростову — оптимально для таунхаусов.', caseId: 'aksay' },
+      { id: 'aksay-bereg', name: 'Прибрежный', desc: 'Участки у воды и зелёные зоны — дома с террасами и панорамными окнами.', caseId: 'aksay' },
+    ],
+    taganrog: [
+      { id: 'taganrog-center', name: 'Центр Таганрога', desc: 'Городская застройка, реконструкция и современные дома в исторической среде.', caseId: 'taganrog' },
+      { id: 'taganrog-sea', name: 'Приморский', desc: 'Проекты с учётом ветра и вида на море — энергоэффективные контуры и террасы.', caseId: 'taganrog' },
+    ],
+  };
+
+  const workMapEl = $('#work-map');
+  if (workMapEl) {
+    const mapCaseImg = $('#map-case-img');
+    const mapCaseTitle = $('#map-case-title');
+    const mapCaseMeta = $('#map-case-meta');
+    const mapCaseText = $('#map-case-text');
+    const mapCaseBtn = $('#map-case-btn');
+    const mapAreaTitle = $('#map-area-title');
+    const mapAreaDesc = $('#map-area-desc');
+    const areaChips = $$('#map-area-chips [data-area]');
+    const districtWrap = $('#map-district-chips');
+    const districtContainer = $('#map-district-wrap');
+    const cities = $$('.map-city[data-area]', workMapEl);
+    const districtGroups = $$('.map-districts[data-city]', workMapEl);
+    const allDistricts = $$('.map-district[data-district]', workMapEl);
+    const canvas = $('#map-canvas', workMapEl);
+    const viewport = $('.work-map__viewport', workMapEl);
+    const backBtn = $('#map-back', workMapEl);
+    const modeBadge = $('#map-mode-badge', workMapEl);
+    const hint = $('#map-hint', workMapEl);
+    let activeCity = null;
+    let activeDistrict = null;
+
+    function zoomToCity(cityId) {
+      const city = cities.find((c) => c.dataset.area === cityId);
+      if (!city || !canvas || !viewport) return;
+      const path = city.querySelector('path');
+      const box = path.getBBox();
+      const pad = 70;
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const bw = box.width + pad * 2;
+      const bh = box.height + pad * 2;
+      const scale = Math.min(vw / bw, vh / bh, 3.2);
+      const cx = box.x + box.width / 2;
+      const cy = box.y + box.height / 2;
+      const tx = vw / 2 - cx * scale;
+      const ty = vh / 2 - cy * scale;
+      canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      workMapEl.classList.add('is-zoomed');
+      if (backBtn) backBtn.hidden = false;
+      if (modeBadge) modeBadge.textContent = 'Выберите район';
+      if (hint) hint.textContent = 'Карта приближена: выберите район или нажмите «Все города»';
+    }
+
+    function resetZoom() {
+      activeDistrict = null;
+      activeCity = null;
+      workMapEl.classList.remove('is-zoomed');
+      if (canvas) canvas.style.transform = 'translate(0px, 0px) scale(1)';
+      if (backBtn) backBtn.hidden = true;
+      if (modeBadge) modeBadge.textContent = 'Клик по городу';
+      if (hint) hint.textContent = 'Выберите город, чтобы приблизить карту и увидеть районы';
+      cities.forEach((c) => c.classList.remove('is-active'));
+      districtGroups.forEach((g) => { g.hidden = true; g.classList.remove('is-visible'); });
+      allDistricts.forEach((d) => d.classList.remove('is-active'));
+      if (districtContainer) districtContainer.hidden = true;
+      if (districtWrap) districtWrap.innerHTML = '';
+      // keep current city case visible
+      applyCase('rostov', null);
+      areaChips.forEach((b) => { const active = b.dataset.area === 'rostov'; b.classList.toggle('is-active', active); b.setAttribute('aria-pressed', String(active)); });
+      mapAreaTitle.textContent = 'Ростов-на-Дону и рядом';
+      mapAreaDesc.textContent = 'Нажмите на город на карте, чтобы приблизить его и выбрать район.';
+    }
+
+    function renderDistrictChips(cityId) {
+      if (!districtWrap) return;
+      const list = DISTRICTS[cityId] || [];
+      districtWrap.innerHTML = list.map((d, i) =>
+        `<button type="button" class="filter-chip ${i === 0 ? 'is-active' : ''}" data-district="${d.id}" aria-pressed="${i === 0}">${d.name}</button>`
+      ).join('');
+      $$('#map-district-chips [data-district]').forEach((btn) => {
+        btn.addEventListener('click', () => selectDistrict(cityId, btn.dataset.district));
+      });
+    }
+
+    function applyCase(cityId, districtId) {
+      const city = CASES[cityId] || CASES.rostov;
+      const district = (DISTRICTS[cityId] || []).find((d) => d.id === districtId);
+      const c = district ? { ...city, ...CASES[district.caseId] } : city;
+      if (!c) return;
+      mapAreaTitle.textContent = district ? `${city.area}, ${district.name}` : city.area;
+      mapAreaDesc.textContent = district ? district.desc : city.mapDesc;
+      mapCaseImg.src = c.img;
+      mapCaseImg.alt = c.title;
+      mapCaseTitle.textContent = c.title;
+      mapCaseMeta.textContent = `${c.area} · ${c.areaSize} · ${c.term}`;
+      mapCaseText.textContent = district ? `${district.desc} Связанный кейс: ${c.title}.` : c.task;
+      mapCaseBtn.dataset.case = c.id;
+    }
+
+    function selectCity(cityId, districtId) {
+      if (!CASES[cityId]) return;
+      activeCity = cityId;
+      areaChips.forEach((b) => {
+        const active = b.dataset.area === cityId;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      cities.forEach((c) => c.classList.toggle('is-active', c.dataset.area === cityId));
+      districtGroups.forEach((g) => {
+        const on = g.dataset.city === cityId;
+        g.hidden = !on;
+        g.classList.toggle('is-visible', on);
+      });
+      if (districtContainer) districtContainer.hidden = false;
+      renderDistrictChips(cityId);
+      zoomToCity(cityId);
+      const first = (DISTRICTS[cityId] || [])[0];
+      const targetDistrict = districtId || (first ? first.id : null);
+      selectDistrict(cityId, targetDistrict, false);
+    }
+
+    function selectDistrict(cityId, districtId, syncCity = true) {
+      if (syncCity && cityId !== activeCity) { selectCity(cityId, districtId); return; }
+      activeDistrict = districtId;
+      $$('#map-district-chips [data-district]').forEach((b) => { const active = b.dataset.district === districtId; b.classList.toggle('is-active', active); b.setAttribute('aria-pressed', String(active)); });
+      allDistricts.forEach((d) => d.classList.toggle('is-active', d.dataset.district === districtId));
+      applyCase(cityId, districtId);
+    }
+
+    cities.forEach((city) => {
+      city.addEventListener('click', () => selectCity(city.dataset.area));
+      city.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCity(city.dataset.area); }
+      });
+    });
+    allDistricts.forEach((d) => {
+      const cityId = d.closest('.map-districts')?.dataset.city;
+      d.addEventListener('click', (e) => { e.stopPropagation(); selectDistrict(cityId, d.dataset.district, true); });
+      d.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); selectDistrict(cityId, d.dataset.district, true); }
+      });
+    });
+    areaChips.forEach((b) => b.addEventListener('click', () => selectCity(b.dataset.area)));
+    if (backBtn) backBtn.addEventListener('click', resetZoom);
+    window.addEventListener('resize', () => { if (activeCity) zoomToCity(activeCity); });
+    resetZoom();
+  }
+
+  /* ─── Квиз ─── */
+  const quizSteps = [
+    { q: 'Какой дом вам нужен?', options: [['Коттедж', 'Для семьи и постоянного проживания', 'Коттедж'], ['Дом', 'Просторный дом с индивидуальной планировкой', 'Дом под ключ'], ['Таунхаус', 'Компактный формат и быстрый въезд', 'Таунхаус']] },
+    { q: 'Какая площадь ориентировочно?', options: [['до 120 м²', 'Компактно и функционально', 'до 120 м²'], ['120–180 м²', 'Оптимально для семьи', '120-180 м²'], ['180+ м²', 'Простор и дополнительные зоны', '180+ м²']] },
+    { q: 'Какой бюджет рассматриваете?', options: [['до 7 млн ₽', 'Рациональная комплектация', 'до 7 млн ₽'], ['7–12 млн ₽', 'Баланс площади и отделки', '7-12 млн ₽'], ['12+ млн ₽', 'Максимум комфорта', '12+ млн ₽']] },
+    { q: 'Когда хотите начать?', options: [['В ближайший месяц', 'Уже есть участок/план', 'в ближайший месяц'], ['Через 3–6 месяцев', 'Планируем заранее', 'через 3-6 месяцев'], ['Пока прицениваюсь', 'Нужна консультация и расчёт', 'пока прицениваюсь']] }
+  ];
+  const quizQuestion = $('#quiz-question');
+  const quizOptions = $('#quiz-options');
+  const quizStepLabel = $('#quiz-step-label');
+  const quizProgress = $('#quiz-progress-fill');
+  const quizBack = $('#quiz-back');
+  const quizNext = $('#quiz-next');
+  const quizResultTitle = $('#quiz-result-title');
+  const quizResultText = $('#quiz-result-text');
+  const quizSummary = $('#quiz-summary');
+  const quizToForm = $('#quiz-to-form');
+  const quizState = { step: 0, answers: Array(quizSteps.length).fill(null) };
+
+  function renderQuiz() {
+    if (!quizQuestion) return;
+    const step = quizSteps[quizState.step];
+    quizStepLabel.textContent = `Шаг ${quizState.step + 1} из ${quizSteps.length}`;
+    quizProgress.style.width = `${((quizState.step + 1) / quizSteps.length) * 100}%`;
+    quizQuestion.textContent = step.q;
+    quizOptions.innerHTML = step.options.map(([label, desc], i) => `<button type="button" class="quiz-option${quizState.answers[quizState.step]===i?' is-active':''}" data-i="${i}">${label}<small>${desc}</small></button>`).join('');
+    $$('.quiz-option', quizOptions).forEach((btn) => btn.addEventListener('click', () => { quizState.answers[quizState.step] = Number(btn.dataset.i); renderQuiz(); updateQuizResult(); }));
+    quizBack.disabled = quizState.step === 0;
+    quizNext.textContent = quizState.step === quizSteps.length - 1 ? 'Готово' : 'Далее';
+  }
+  function updateQuizResult() {
+    if (!quizResultTitle) return;
+    const a = quizState.answers.map((v, i) => v == null ? null : quizSteps[i].options[v]);
+    const filled = a.filter(Boolean);
+    quizSummary.innerHTML = filled.map((v, i) => `<div class="quiz-summary"><span>${quizSteps[i].q}</span><strong>${v[0]}</strong></div>`).join('');
+    if (filled.length < quizSteps.length) {
+      quizResultTitle.textContent = 'Пока собираем ответы';
+      quizResultText.textContent = 'Выберите варианты, и здесь появится предварительная рекомендация по типу дома и комплектации.';
+      return;
+    }
+    quizResultTitle.textContent = `Подходит: ${a[0][2]}`;
+    quizResultText.textContent = `Площадь ${a[1][2]}, бюджет ${a[2][2]}, старт ${a[3][2]}. Мы подготовим предварительный расчёт и подскажем оптимальную комплектацию.`;
+  }
+  if (quizNext) quizNext.addEventListener('click', () => { if (quizState.answers[quizState.step] == null) return; if (quizState.step < quizSteps.length - 1) { quizState.step++; renderQuiz(); } else { updateQuizResult(); quizToForm?.focus(); } });
+  if (quizBack) quizBack.addEventListener('click', () => { if (quizState.step > 0) { quizState.step--; renderQuiz(); } });
+  if (quizToForm) quizToForm.addEventListener('click', () => {
+    const a = quizState.answers.map((v, i) => v == null ? null : quizSteps[i].options[v]);
+    if (a.every(Boolean)) {
+      $('#type').value = a[0][2];
+      $('#message').value = `Квиз: ${a[0][0]}, площадь ${a[1][0]}, бюджет ${a[2][0]}, старт ${a[3][0]}. Нужна консультация и предварительный расчёт.`;
+    }
+  });
+  renderQuiz(); updateQuizResult();
+
+  /* ─── Before/After ─── */
+  const baRange = $('#ba-range');
+  const baBefore = $('#ba-before');
+  const baLine = $('#ba-line');
+  if (baRange && baBefore && baLine) {
+    const setBA = (v) => { baBefore.style.width = `${v}%`; baLine.style.left = `${v}%`; };
+    baRange.addEventListener('input', (e) => setBA(e.target.value));
+    setBA(baRange.value);
+  }
 
   /* ─── Калькулятор стоимости ─── */
   const calcArea = $('#calc-area');
