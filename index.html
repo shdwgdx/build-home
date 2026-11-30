@@ -404,74 +404,81 @@
             <p class="eyebrow mb-5"><span class="eyebrow__dot"></span>Зоны работ</p>
             <h2 class="section-title">Строим в Ростове<br>и рядом</h2>
           </div>
-          <p class="max-w-sm text-[15px] leading-relaxed text-ink-soft">Нажмите на район на карте или выберите его в списке — откроется связанный кейс портфолио. Районы и кейсы легко заменить на свои.</p>
+          <p class="max-w-sm text-[15px] leading-relaxed text-ink-soft">Кликните по городу — карта приблизится и покажет районы. Кликните на район — увидите проект и выполненные работы из портфолио.</p>
         </div>
         <div class="mt-12 grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
           <div class="reveal rounded-[24px] border border-line bg-white p-3 shadow-[0_30px_80px_-60px_rgba(32,39,34,.4)]">
             <div id="work-map" class="work-map" aria-label="Интерактивная карта зон работ">
               <div class="work-map__viewport">
                 <div class="work-map__canvas" id="map-canvas">
-                  <img src="assets/map/map-wide.jpg" alt="Спутниковая карта Ростовской области" class="work-map__base" loading="lazy">
-                  <svg class="work-map__svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Карта с городами и районами">
-                  <defs>
-                    <filter id="glow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#b8734f" flood-opacity=".35"/></filter>
-                    <linearGradient id="cityGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,.14)"/><stop offset="100%" stop-color="rgba(184,115,79,.08)"/></linearGradient>
-                  </defs>
-                  <rect x="0" y="0" width="1400" height="700" fill="rgba(24,30,25,.06)"/>
-                  <g class="map-cities">
-                    <g class="map-city is-active" data-area="rostov" role="button" tabindex="0" aria-label="Ростов-на-Дону">
-                      <path d="M968 210 L1132 140 L1272 245 L1295 420 L1225 595 L1062 630 L957 490 L933 350Z" />
-                      <text x="1114" y="385">Ростов-на-Дону</text>
+                  <svg class="work-map__svg" id="map-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Карта с городами и районами">
+                    <image href="assets/map/map-wide.jpg" x="0" y="0" width="1400" height="700" preserveAspectRatio="xMidYMid slice" class="work-map__base" aria-hidden="true"/>
+                    <defs>
+                      <filter id="glow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#b8734f" flood-opacity=".4"/></filter>
+                    </defs>
+                    <rect x="0" y="0" width="1400" height="700" fill="rgba(24,30,25,.06)"/>
+                    <g class="map-cities">
+                      <g class="map-city" data-area="rostov" role="button" tabindex="0" aria-label="Ростов-на-Дону">
+                        <path d="M968 210 L1132 140 L1272 245 L1295 420 L1225 595 L1062 630 L957 490 L933 350Z" />
+                        <text x="1114" y="385">Ростов-на-Дону</text>
+                      </g>
+                      <g class="map-city" data-area="aksay" role="button" tabindex="0" aria-label="Аксай">
+                        <path d="M1260 210 L1342 175 L1388 280 L1365 420 L1295 420 L1272 315Z" />
+                        <text x="1324" y="297">Аксай</text>
+                      </g>
+                      <g class="map-city" data-area="taganrog" role="button" tabindex="0" aria-label="Таганрог">
+                        <path d="M93 280 L233 245 L292 385 L268 560 L175 630 L82 525 L58 385Z" />
+                        <text x="175" y="420">Таганрог</text>
+                      </g>
                     </g>
-                    <g class="map-city" data-area="aksay" role="button" tabindex="0" aria-label="Аксай">
-                      <path d="M1260 210 L1342 175 L1388 280 L1365 420 L1295 420 L1272 315Z" />
-                      <text x="1324" y="297">Аксай</text>
+                    <g class="map-districts" data-city="rostov">
+                      <g class="map-district" data-district="severny" role="button" tabindex="0" aria-label="Северный район">
+                        <path d="M1015 210 L1132 140 L1178 245 L1085 280 L1015 315Z" />
+                        <text x="1097" y="228">Северный</text>
+                      </g>
+                      <g class="map-district" data-district="voroshilovsky" role="button" tabindex="0" aria-label="Ворошиловский район">
+                        <path d="M1085 280 L1178 245 L1225 350 L1202 455 L1132 490 L1073 420Z" />
+                        <text x="1149" y="368">Ворошиловский</text>
+                      </g>
+                      <g class="map-district" data-district="zapadny" role="button" tabindex="0" aria-label="Западный район">
+                        <path d="M968 350 L1073 420 L1132 490 L1108 595 L1015 595 L957 490Z" />
+                        <text x="1032" y="472">Западный</text>
+                      </g>
+                      <g class="map-district" data-district="kirovsky" role="button" tabindex="0" aria-label="Кировский район">
+                        <path d="M1225 350 L1272 245 L1295 420 L1225 595 L1202 455Z" />
+                        <text x="1213" y="410">Кировский</text>
+                      </g>
+                      <g class="map-district" data-district="oktyabrsky" role="button" tabindex="0" aria-label="Октябрьский район">
+                        <path d="M1132 490 L1202 455 L1225 595 L1062 630 L1108 595Z" />
+                        <text x="1108" y="566">Октябрьский</text>
+                      </g>
                     </g>
-                    <g class="map-city" data-area="taganrog" role="button" tabindex="0" aria-label="Таганрог">
-                      <path d="M93 280 L233 245 L292 385 L268 560 L175 630 L82 525 L58 385Z" />
-                      <text x="175" y="420">Таганрог</text>
+                    <g class="map-districts" data-city="aksay">
+                      <g class="map-district" data-district="aksay-center" role="button" tabindex="0" aria-label="Центральный район Аксая">
+                        <path d="M1283 245 L1342 210 L1353 315 L1307 350Z" />
+                        <text x="1321" y="280">Центр</text>
+                      </g>
+                      <g class="map-district" data-district="aksay-bereg" role="button" tabindex="0" aria-label="Прибрежный район Аксая">
+                        <path d="M1307 350 L1353 315 L1377 385 L1330 420Z" />
+                        <text x="1342" y="368">Берег</text>
+                      </g>
                     </g>
-                  </g>
-                  <g class="map-districts" data-city="rostov">
-                    <g class="map-district" data-district="voroshilovsky" role="button" tabindex="0" aria-label="Ворошиловский район">
-                      <path d="M1085 280 L1178 245 L1225 350 L1202 455 L1132 490 L1073 420Z" />
-                      <text x="1149" y="368">Ворошиловский</text>
+                    <g class="map-districts" data-city="taganrog">
+                      <g class="map-district" data-district="taganrog-center" role="button" tabindex="0" aria-label="Центральный район Таганрога">
+                        <path d="M128 350 L210 315 L245 420 L210 490 L140 490Z" />
+                        <text x="187" y="403">Центр</text>
+                      </g>
+                      <g class="map-district" data-district="taganrog-sea" role="button" tabindex="0" aria-label="Приморский район Таганрога">
+                        <path d="M140 490 L210 490 L245 420 L233 560 L152 595Z" />
+                        <text x="192" y="508">Приморский</text>
+                      </g>
                     </g>
-                    <g class="map-district" data-district="zapadny" role="button" tabindex="0" aria-label="Западный район">
-                      <path d="M968 350 L1073 420 L1132 490 L1108 595 L1015 595 L957 490Z" />
-                      <text x="1032" y="472">Западный</text>
+                    <g class="map-pins" fill="#b8734f" stroke="#fff" stroke-width="4">
+                      <circle cx="1110" cy="400" r="8" data-pin="rostov"></circle>
+                      <circle cx="1303" cy="321" r="7" data-pin="aksay"></circle>
+                      <circle cx="171" cy="398" r="8" data-pin="taganrog"></circle>
                     </g>
-                    <g class="map-district" data-district="severny" role="button" tabindex="0" aria-label="Северный район">
-                      <path d="M1015 210 L1132 140 L1178 245 L1085 280 L1015 315Z" />
-                      <text x="1097" y="228">Северный</text>
-                    </g>
-                  </g>
-                  <g class="map-districts" data-city="aksay" hidden>
-                    <g class="map-district" data-district="aksay-center" role="button" tabindex="0" aria-label="Центральный район Аксая">
-                      <path d="M1283 245 L1342 210 L1353 315 L1307 350Z" />
-                      <text x="1321" y="280">Центр</text>
-                    </g>
-                    <g class="map-district" data-district="aksay-bereg" role="button" tabindex="0" aria-label="Прибрежный район Аксая">
-                      <path d="M1307 350 L1353 315 L1377 385 L1330 420Z" />
-                      <text x="1342" y="368">Берег</text>
-                    </g>
-                  </g>
-                  <g class="map-districts" data-city="taganrog" hidden>
-                    <g class="map-district" data-district="taganrog-center" role="button" tabindex="0" aria-label="Центральный район Таганрога">
-                      <path d="M128 350 L210 315 L245 420 L210 490 L140 490Z" />
-                      <text x="187" y="403">Центр</text>
-                    </g>
-                    <g class="map-district" data-district="taganrog-sea" role="button" tabindex="0" aria-label="Приморский район Таганрога">
-                      <path d="M140 490 L210 490 L245 420 L233 560 L152 595Z" />
-                      <text x="192" y="508">Приморский</text>
-                    </g>
-                  </g>
-                  <g class="map-pins" fill="#b8734f" stroke="#fff" stroke-width="4">
-                    <circle cx="1110" cy="400" r="8" data-pin="rostov"></circle>
-                    <circle cx="1303" cy="321" r="7" data-pin="aksay"></circle>
-                    <circle cx="171" cy="398" r="8" data-pin="taganrog"></circle>
-                  </g>
-                </svg>
+                  </svg>
                 </div>
                 <div class="work-map__hud">
                   <span class="work-map__badge">Спутниковая карта</span>
@@ -483,9 +490,9 @@
             </div>
           </div>
           <aside class="reveal rounded-[24px] border border-line bg-cream p-6 sm:p-8">
-            <p class="text-[10px] font-bold uppercase tracking-[.24em] text-clay">Выбранный район</p>
+            <p class="text-[10px] font-bold uppercase tracking-[.24em] text-clay">Работы в районе</p>
             <h3 id="map-area-title" class="mt-3 font-display text-3xl">Ростов-на-Дону</h3>
-            <p id="map-area-desc" class="mt-3 text-[14px] leading-relaxed text-ink-soft">Основная зона работ: частные дома, коттеджи и пристройки. Нажмите на район, чтобы увидеть связанный кейс.</p>
+            <p id="map-area-desc" class="mt-3 text-[14px] leading-relaxed text-ink-soft">Кликните на район, чтобы увидеть проект и выполненные работы.</p>
             <div class="mt-5 flex flex-wrap gap-2" id="map-area-chips">
               <button type="button" class="filter-chip is-active" data-area="rostov">Ростов-на-Дону</button>
               <button type="button" class="filter-chip" data-area="taganrog">Таганрог</button>
@@ -496,12 +503,13 @@
               <div class="flex flex-wrap gap-2" id="map-district-chips"></div>
             </div>
             <div class="case-spotlight mt-6 rounded-[20px] border border-line bg-white overflow-hidden">
-              <img id="map-case-img" src="assets/cases/case-rostov-1.jpg" alt="Кейс в Ростове-на-Дону" class="h-52 w-full object-cover" loading="lazy">
+              <img id="map-case-img" src="assets/cases/case-rostov-1.jpg" alt="Случайный кейс" class="h-52 w-full object-cover" loading="lazy">
               <div class="p-5">
                 <p id="map-case-meta" class="text-[11px] font-bold uppercase tracking-[.18em] text-clay">Ростов-на-Дону · 164 м² · 4 мес.</p>
                 <h4 id="map-case-title" class="mt-2 font-display text-2xl">Коттедж «Южный»</h4>
-                <p id="map-case-text" class="mt-2 text-[13px] leading-relaxed text-ink-soft">Семейный дом с террасой и светлой гостиной. Заглушка — замените на свой кейс.</p>
-                <button type="button" class="link-arrow mt-4 text-sm case-open" data-case="rostov" id="map-case-btn">Открыть кейс <span aria-hidden="true">→</span></button>
+                <p id="map-case-text" class="mt-2 text-[13px] leading-relaxed text-ink-soft">Выберите район на карте или в списке выше — здесь появится проект и работы из портфолио.</p>
+                <div id="map-case-works" class="mt-3 flex flex-wrap gap-2"></div>
+                <button type="button" class="link-arrow mt-4 text-sm case-open" data-case="rostov" id="map-case-btn" hidden>Открыть кейс <span aria-hidden="true">→</span></button>
               </div>
             </div>
           </aside>

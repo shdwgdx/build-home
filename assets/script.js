@@ -131,7 +131,7 @@
   }
 
   /* ─── Фильтр проектов ─── */
-  const filterButtons = $$('.filter-chip');
+  const filterButtons = $$('#projects .filter-chip');
   const cards = $$('.project-card');
   const emptyState = $('#empty-state');
   filterButtons.forEach((button) => {
@@ -320,17 +320,19 @@
   /* ─── Интерактивная карта зон работ (спутник + SVG районы) ─── */
   const DISTRICTS = {
     rostov: [
-      { id: 'voroshilovsky', name: 'Ворошиловский', desc: 'Центральный район: точечная застройка, реконструкции и коттеджи в тихих кварталах.', caseId: 'rostov' },
-      { id: 'zapadny', name: 'Западный', desc: 'Новые жилые кварталы и частный сектор — популярная зона для домов под ключ.', caseId: 'rostov' },
-      { id: 'severny', name: 'Северный', desc: 'Просторные участки и удобный выезд; строим семейные дома и таунхаусы.', caseId: 'rostov' },
+      { id: 'voroshilovsky', name: 'Ворошиловский', desc: 'Центральный район: точечная застройка, реконструкции и коттеджи в тихих кварталах.', caseId: 'rostov', works: ['Реконструкция коттеджа', 'Кровля и фасад', 'Инженерные сети'] },
+      { id: 'zapadny', name: 'Западный', desc: 'Новые жилые кварталы и частный сектор — популярная зона для домов под ключ.', caseId: 'rostov', works: ['Фундамент и коробка', 'Панорамное остекление', 'Чистовая отделка'] },
+      { id: 'severny', name: 'Северный', desc: 'Просторные участки и удобный выезд; строим семейные дома и таунхаусы.', caseId: 'rostov', works: ['Фундамент УШП', 'Каркас и кровля', 'Терраса и благоустройство'] },
+      { id: 'kirovsky', name: 'Кировский', desc: 'Устоявшаяся застройка и удобная логистика — дома под ключ и пристройки.', caseId: 'rostov', works: ['Пристройка к дому', 'Фасад и утепление', 'Отделка под ключ'] },
+      { id: 'oktyabrsky', name: 'Октябрьский', desc: 'Спокойный сектор с крупными участками: семейные коттеджи и таунхаусы.', caseId: 'rostov', works: ['Проект и смета', 'Коробка дома', 'Инженерия и отделка'] },
     ],
     aksay: [
-      { id: 'aksay-center', name: 'Центр Аксая', desc: 'Компактная застройка и быстрый доступ к Ростову — оптимально для таунхаусов.', caseId: 'aksay' },
-      { id: 'aksay-bereg', name: 'Прибрежный', desc: 'Участки у воды и зелёные зоны — дома с террасами и панорамными окнами.', caseId: 'aksay' },
+      { id: 'aksay-center', name: 'Центр Аксая', desc: 'Компактная застройка и быстрый доступ к Ростову — оптимально для таунхаусов.', caseId: 'aksay', works: ['Планировка таунхауса', 'Коробка и кровля', 'Чистовая отделка'] },
+      { id: 'aksay-bereg', name: 'Прибрежный', desc: 'Участки у воды и зелёные зоны — дома с террасами и панорамными окнами.', caseId: 'aksay', works: ['Фундамент и терраса', 'Панорамные окна', 'Благоустройство двора'] },
     ],
     taganrog: [
-      { id: 'taganrog-center', name: 'Центр Таганрога', desc: 'Городская застройка, реконструкция и современные дома в исторической среде.', caseId: 'taganrog' },
-      { id: 'taganrog-sea', name: 'Приморский', desc: 'Проекты с учётом ветра и вида на море — энергоэффективные контуры и террасы.', caseId: 'taganrog' },
+      { id: 'taganrog-center', name: 'Центр Таганрога', desc: 'Городская застройка, реконструкция и современные дома в исторической среде.', caseId: 'taganrog', works: ['Реконструкция дома', 'Каркас и кровля', 'Инженерия и отделка'] },
+      { id: 'taganrog-sea', name: 'Приморский', desc: 'Проекты с учётом ветра и вида на море — энергоэффективные контуры и террасы.', caseId: 'taganrog', works: ['Энергоэффективный контур', 'Остекление и вентиляция', 'Терраса с видом на море'] },
     ],
   };
 
@@ -349,85 +351,145 @@
     const cities = $$('.map-city[data-area]', workMapEl);
     const districtGroups = $$('.map-districts[data-city]', workMapEl);
     const allDistricts = $$('.map-district[data-district]', workMapEl);
-    const canvas = $('#map-canvas', workMapEl);
+    const mapSvg = $('#map-svg', workMapEl);
     const viewport = $('.work-map__viewport', workMapEl);
     const backBtn = $('#map-back', workMapEl);
     const modeBadge = $('#map-mode-badge', workMapEl);
     const hint = $('#map-hint', workMapEl);
+    const worksWrap = $('#map-case-works');
+    const SVG_W = 1400;
+    const SVG_H = 700;
+    const DEFAULT_VIEWBOX = [0, 0, SVG_W, SVG_H];
+    let viewBox = [...DEFAULT_VIEWBOX];
+    let viewBoxFrame = 0;
     let activeCity = null;
     let activeDistrict = null;
 
+    function setViewBox(box) {
+      viewBox = box;
+      mapSvg.setAttribute('viewBox', box.join(' '));
+    }
+
+    function animateViewBox(target) {
+      if (viewBoxFrame) cancelAnimationFrame(viewBoxFrame);
+      if (reducedMotion) { setViewBox(target); return; }
+      const from = [...viewBox];
+      const start = performance.now();
+      const duration = 650;
+      const step = (now) => {
+        const t = clamp((now - start) / duration, 0, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setViewBox(from.map((value, i) => value + (target[i] - value) * eased));
+        if (t < 1) viewBoxFrame = requestAnimationFrame(step);
+        else viewBoxFrame = 0;
+      };
+      viewBoxFrame = requestAnimationFrame(step);
+    }
+
+    function showPlaceholder(cityId) {
+      const city = CASES[cityId] || CASES.rostov;
+      mapAreaTitle.textContent = city.area;
+      mapAreaDesc.textContent = 'Выберите район на карте или в списке ниже — покажем работы из портфолио.';
+      mapCaseImg.classList.add('is-changing');
+      mapCaseImg.src = 'assets/map/map-sat.jpg';
+      mapCaseImg.alt = `Карта зоны работ: ${city.area}`;
+      mapCaseImg.onload = () => mapCaseImg.classList.remove('is-changing');
+      window.setTimeout(() => mapCaseImg.classList.remove('is-changing'), 450);
+      mapCaseMeta.textContent = `Зоны работ · ${city.area}`;
+      mapCaseTitle.textContent = 'Выберите район';
+      mapCaseText.textContent = 'После выбора района здесь появится проект и список выполненных работ из портфолио.';
+      mapCaseBtn.hidden = true;
+      if (worksWrap) worksWrap.innerHTML = '';
+    }
+
+    function applyCase(cityId, districtId) {
+      const city = CASES[cityId] || CASES.rostov;
+      const district = (DISTRICTS[cityId] || []).find((d) => d.id === districtId);
+      const c = CASES[district?.caseId || cityId] || city;
+      if (!c) return;
+      mapAreaTitle.textContent = district ? `${city.area}, ${district.name}` : city.area;
+      mapAreaDesc.textContent = district ? district.desc : `Проекты и работы в зоне «${city.area}»`;
+      mapCaseImg.classList.add('is-changing');
+      mapCaseImg.src = c.img;
+      mapCaseImg.alt = c.title;
+      mapCaseImg.onload = () => mapCaseImg.classList.remove('is-changing');
+      window.setTimeout(() => mapCaseImg.classList.remove('is-changing'), 450);
+      mapCaseTitle.textContent = c.title;
+      mapCaseMeta.textContent = `${c.area} · ${c.areaSize} · ${c.term}`;
+      mapCaseText.textContent = district
+        ? `Выполненные работы: ${(district.works || []).join(', ')}.`
+        : c.task;
+      mapCaseBtn.hidden = false;
+      mapCaseBtn.dataset.case = c.id;
+      if (worksWrap) {
+        worksWrap.innerHTML = (district?.works || [])
+          .map((work) => `<span class="work-chip">${work}</span>`)
+          .join('');
+      }
+    }
+
     function zoomToCity(cityId) {
       const city = cities.find((c) => c.dataset.area === cityId);
-      if (!city || !canvas || !viewport) return;
+      if (!city || !mapSvg || !viewport) return;
       const path = city.querySelector('path');
+      if (!path) return;
       const box = path.getBBox();
-      const pad = 70;
-      const vw = viewport.clientWidth;
-      const vh = viewport.clientHeight;
-      const bw = box.width + pad * 2;
-      const bh = box.height + pad * 2;
-      const scale = Math.min(vw / bw, vh / bh, 3.2);
+      if (!box || box.width === 0 || box.height === 0) return;
+      // Размер viewBox подстраиваем под пропорции окна, чтобы карта не растягивалась
+      // и всегда заполняла вьюпорт (без пустых полей по краям).
+      const ratio = Math.max(viewport.clientWidth, 1) / Math.max(viewport.clientHeight, 1);
+      const pad = 26;
+      let width = box.width + pad * 2;
+      let height = box.height + pad * 2;
+      if (width / height > ratio) height = width / ratio;
+      else width = height * ratio;
+      width = clamp(width, 0, SVG_W);
+      height = clamp(height, 0, SVG_H);
       const cx = box.x + box.width / 2;
       const cy = box.y + box.height / 2;
-      const tx = vw / 2 - cx * scale;
-      const ty = vh / 2 - cy * scale;
-      canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      const x = clamp(cx - width / 2, 0, SVG_W - width);
+      const y = clamp(cy - height / 2, 0, SVG_H - height);
+      animateViewBox([x, y, width, height].map((n) => Math.round(n * 100) / 100));
       workMapEl.classList.add('is-zoomed');
       if (backBtn) backBtn.hidden = false;
       if (modeBadge) modeBadge.textContent = 'Выберите район';
-      if (hint) hint.textContent = 'Карта приближена: выберите район или нажмите «Все города»';
+      if (hint) hint.textContent = 'Карта приближена: кликните на район, чтобы увидеть работы из портфолио';
     }
 
     function resetZoom() {
-      activeDistrict = null;
       activeCity = null;
+      activeDistrict = null;
       workMapEl.classList.remove('is-zoomed');
-      if (canvas) canvas.style.transform = 'translate(0px, 0px) scale(1)';
+      if (viewBoxFrame) { cancelAnimationFrame(viewBoxFrame); viewBoxFrame = 0; }
+      setViewBox([...DEFAULT_VIEWBOX]);
       if (backBtn) backBtn.hidden = true;
       if (modeBadge) modeBadge.textContent = 'Клик по городу';
       if (hint) hint.textContent = 'Выберите город, чтобы приблизить карту и увидеть районы';
       cities.forEach((c) => c.classList.remove('is-active'));
-      districtGroups.forEach((g) => { g.hidden = true; g.classList.remove('is-visible'); });
+      districtGroups.forEach((g) => { g.classList.remove('is-visible'); g.style.display = 'none'; });
       allDistricts.forEach((d) => d.classList.remove('is-active'));
       if (districtContainer) districtContainer.hidden = true;
       if (districtWrap) districtWrap.innerHTML = '';
-      // keep current city case visible
-      applyCase('rostov', null);
+      showPlaceholder('rostov');
       areaChips.forEach((b) => { const active = b.dataset.area === 'rostov'; b.classList.toggle('is-active', active); b.setAttribute('aria-pressed', String(active)); });
       mapAreaTitle.textContent = 'Ростов-на-Дону и рядом';
-      mapAreaDesc.textContent = 'Нажмите на город на карте, чтобы приблизить его и выбрать район.';
+      mapAreaDesc.textContent = 'Кликните на город, чтобы приблизить карту и увидеть его районы.';
     }
 
     function renderDistrictChips(cityId) {
       if (!districtWrap) return;
-      const list = DISTRICTS[cityId] || [];
-      districtWrap.innerHTML = list.map((d, i) =>
-        `<button type="button" class="filter-chip ${i === 0 ? 'is-active' : ''}" data-district="${d.id}" aria-pressed="${i === 0}">${d.name}</button>`
+      districtWrap.innerHTML = (DISTRICTS[cityId] || []).map((d) =>
+        `<button type="button" class="filter-chip" data-district="${d.id}" aria-pressed="false">${d.name}</button>`
       ).join('');
       $$('#map-district-chips [data-district]').forEach((btn) => {
         btn.addEventListener('click', () => selectDistrict(cityId, btn.dataset.district));
       });
     }
 
-    function applyCase(cityId, districtId) {
-      const city = CASES[cityId] || CASES.rostov;
-      const district = (DISTRICTS[cityId] || []).find((d) => d.id === districtId);
-      const c = district ? { ...city, ...CASES[district.caseId] } : city;
-      if (!c) return;
-      mapAreaTitle.textContent = district ? `${city.area}, ${district.name}` : city.area;
-      mapAreaDesc.textContent = district ? district.desc : city.mapDesc;
-      mapCaseImg.src = c.img;
-      mapCaseImg.alt = c.title;
-      mapCaseTitle.textContent = c.title;
-      mapCaseMeta.textContent = `${c.area} · ${c.areaSize} · ${c.term}`;
-      mapCaseText.textContent = district ? `${district.desc} Связанный кейс: ${c.title}.` : c.task;
-      mapCaseBtn.dataset.case = c.id;
-    }
-
-    function selectCity(cityId, districtId) {
+    function selectCity(cityId) {
       if (!CASES[cityId]) return;
       activeCity = cityId;
+      activeDistrict = null;
       areaChips.forEach((b) => {
         const active = b.dataset.area === cityId;
         b.classList.toggle('is-active', active);
@@ -436,19 +498,19 @@
       cities.forEach((c) => c.classList.toggle('is-active', c.dataset.area === cityId));
       districtGroups.forEach((g) => {
         const on = g.dataset.city === cityId;
-        g.hidden = !on;
         g.classList.toggle('is-visible', on);
+        g.style.display = on ? '' : 'none';
       });
+      allDistricts.forEach((d) => d.classList.remove('is-active'));
       if (districtContainer) districtContainer.hidden = false;
       renderDistrictChips(cityId);
       zoomToCity(cityId);
-      const first = (DISTRICTS[cityId] || [])[0];
-      const targetDistrict = districtId || (first ? first.id : null);
-      selectDistrict(cityId, targetDistrict, false);
+      showPlaceholder(cityId);
     }
 
-    function selectDistrict(cityId, districtId, syncCity = true) {
-      if (syncCity && cityId !== activeCity) { selectCity(cityId, districtId); return; }
+    function selectDistrict(cityId, districtId) {
+      const district = (DISTRICTS[cityId] || []).find((d) => d.id === districtId);
+      if (!district) return;
       activeDistrict = districtId;
       $$('#map-district-chips [data-district]').forEach((b) => { const active = b.dataset.district === districtId; b.classList.toggle('is-active', active); b.setAttribute('aria-pressed', String(active)); });
       allDistricts.forEach((d) => d.classList.toggle('is-active', d.dataset.district === districtId));
@@ -463,9 +525,9 @@
     });
     allDistricts.forEach((d) => {
       const cityId = d.closest('.map-districts')?.dataset.city;
-      d.addEventListener('click', (e) => { e.stopPropagation(); selectDistrict(cityId, d.dataset.district, true); });
+      d.addEventListener('click', (e) => { e.stopPropagation(); selectDistrict(cityId, d.dataset.district); });
       d.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); selectDistrict(cityId, d.dataset.district, true); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); selectDistrict(cityId, d.dataset.district); }
       });
     });
     areaChips.forEach((b) => b.addEventListener('click', () => selectCity(b.dataset.area)));
